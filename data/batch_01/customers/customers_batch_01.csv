@@ -1,0 +1,63 @@
+customer_id,first_name,last_name,email,city,state,segment,created_at,updated_at
+C0001,Dan,Adams,dan.adams1@example.com,Chicago,IL,consumer,2026-06-13 00:00:00,2026-06-13 00:00:00
+C0002,Ella,Lee,ella.lee2@example.com,Dallas,TX,consumer,2026-02-27 00:00:00,2026-02-27 00:00:00
+C0003,Noah,Adams,noah.adams3@example.com,Austin,TX,consumer,2026-06-01 00:00:00,2026-06-01 00:00:00
+C0004,Hugo,Ito,hugo.ito4@example.com,Austin,TX,consumer,2026-02-25 00:00:00,2026-02-25 00:00:00
+C0005,Noah,Diaz,noah.diaz5@example.com,San Diego,CA,small_business,2026-07-03 00:00:00,2026-07-03 00:00:00
+C0006,Finn,Lee,finn.lee6@example.com,Miami,FL,small_business,2026-01-02 00:00:00,2026-01-02 00:00:00
+C0007,Ella,Diaz,ella.diaz7@example.com,Boston,MA,consumer,2026-03-13 00:00:00,2026-03-13 00:00:00
+C0008,Maya,Brown,maya.brown8@example.com,Boston,MA,small_business,2026-01-24 00:00:00,2026-01-24 00:00:00
+C0009,Isla,Moore,isla.moore9@example.com,Austin,TX,corporate,2026-06-04 00:00:00,2026-06-04 00:00:00
+C0010,Dan,Garcia,dan.garcia10@example.com,Dallas,TX,small_business,2026-05-18 00:00:00,2026-05-18 00:00:00
+C0011,Leo,Jones,not-an-email,Denver,CO,consumer,2026-06-10 00:00:00,2026-06-10 00:00:00
+C0012,Hugo,Moore,hugo.moore12@example.com,Chicago, tx ,consumer,2026-01-12 00:00:00,2026-01-12 00:00:00
+C0013,Dan,Garcia,dan.garcia13@example.com,Chicago,IL,corporate,2026-03-01 00:00:00,2026-03-01 00:00:00
+C0014,Leo,Clark,leo.clark14@example.com,Boston,MA,small_business,2026-06-12 00:00:00,2026-06-12 00:00:00
+C0015,Isla,Lee,isla.lee15@example.com,Dallas,TX,consumer,2026-02-23 00:00:00,2026-02-23 00:00:00
+C0016,Hugo,Clark,hugo.clark16@example.com,San Diego,CA,corporate,2026-05-17 00:00:00,2026-05-17 00:00:00
+C0017,Hugo,Khan,hugo.khan17@example.com,Boston,MA,consumer,2026-03-11 00:00:00,2026-03-11 00:00:00
+C0018,Ben,Moore,ben.moore18@example.com,Boston,MA,corporate,2026-02-28 00:00:00,2026-02-28 00:00:00
+C0019,Chloe,Diaz,chloe.diaz19@example.com,Boston,MA,consumer,2026-03-10 00:00:00,2026-03-10 00:00:00
+C0020,Priya,Garcia,priya.garcia20@example.com,San Diego,CA,consumer,2026-06-17 00:00:00,2026-06-17 00:00:00
+C0021,Ella,Diaz,ella.diaz21@example.com,Chicago,IL,corporate,2026-03-09 00:00:00,2026-03-09 00:00:00
+C0022,Maya,Foster,maya.foster22@example.com,Denver,CO,consumer,2026-05-30 00:00:00,2026-05-30 00:00:00
+C0023,Priya,Brown,priya.brown23@example.com,Austin,TX,consumer,2026-05-11 00:00:00,2026-05-11 00:00:00
+C0024,Finn,Moore,finn.moore24@example.com,Miami,FL,consumer,2026-02-09 00:00:00,2026-02-09 00:00:00
+C0025,Maya,Jones,maya.jones25@example.com,San Diego,CA,small_business,2026-04-09 00:00:00,2026-04-09 00:00:00
+C0026,Ava,Khan,ava.khan26@example.com,Dallas,TX,small_business,2026-05-22 00:00:00,2026-05-22 00:00:00
+C0027,Kira,Brown,kira.brown27@example.com,Chicago,IL,corporate,2026-07-16 00:00:00,2026-07-16 00:00:00
+C0028,Olive,Adams,olive.adams28@example.com,Chicago,IL,consumer,2026-02-10 00:00:00,2026-02-10 00:00:00
+C0029,Dan,Novak,dan.novak29@example.com,Chicago,IL,consumer,2026-05-10 00:00:00,2026-05-10 00:00:00
+C0030,Leo,Moore,leo.moore30@example.com,Seattle,WA,consumer,2026-02-09 00:00:00,2026-02-09 00:00:00
+C0031,Kira,Hall,kira.hall31@example.com,Austin,TX,consumer,2026-06-03 00:00:00,2026-06-03 00:00:00
+C0032,Jack,Diaz,jack.diaz32@example.com,Austin,TX,consumer,2026-04-03 00:00:00,2026-04-03 00:00:00
+C0033,Chloe,Brown,chloe.brown33@example.com,San Diego,CA,consumer,2026-05-26 00:00:00,2026-05-26 00:00:00
+C0034,Ella,Clark,ella.clark34@example.com,San Diego,CA,consumer,2026-07-14 00:00:00,2026-07-14 00:00:00
+C0035,Noah,Diaz,noah.diaz35@example.com,Denver,CO,small_business,2026-03-09 00:00:00,2026-03-09 00:00:00
+C0036,Leo,Hall,leo.hall36@example.com,San Diego,CA,consumer,2026-04-13 00:00:00,2026-04-13 00:00:00
+C0037,Hugo,Brown,hugo.brown37@example.com,Boston,MA,consumer,2026-03-05 00:00:00,2026-03-05 00:00:00
+C0038,Hugo,Jones,hugo.jones38@example.com,Denver,CO,consumer,2026-05-31 00:00:00,2026-05-31 00:00:00
+C0039,Ben,Diaz,ben.diaz39@example.com,Dallas,TX,consumer,2026-01-19 00:00:00,2026-01-19 00:00:00
+C0040,Chloe,Ito,chloe.ito40@example.com,Denver,CO,small_business,2026-03-26 00:00:00,2026-03-26 00:00:00
+C0041,Priya,Diaz,priya.diaz41@example.com,Seattle,WA,corporate,2026-06-21 00:00:00,2026-06-21 00:00:00
+C0042,Priya,Moore,priya.moore42@example.com,Miami,FL,consumer,2026-03-04 00:00:00,2026-03-04 00:00:00
+C0043,Dan,Khan,dan.khan43@example.com,Miami,FL,small_business,2026-01-25 00:00:00,2026-01-25 00:00:00
+C0044,Noah,Hall,noah.hall44@example.com,Austin,TX,consumer,2026-04-19 00:00:00,2026-04-19 00:00:00
+C0045,Maya,Lee,maya.lee45@example.com,Boston,MA,consumer,2026-01-16 00:00:00,2026-01-16 00:00:00
+C0046,Grace,Diaz,grace.diaz46@example.com,San Diego,CA,consumer,2026-03-05 00:00:00,2026-03-05 00:00:00
+C0047,Finn,Evans,finn.evans47@example.com,San Diego,CA,consumer,2026-04-19 00:00:00,2026-04-19 00:00:00
+C0048,Olive,Moore,olive.moore48@example.com,Dallas,TX,consumer,2026-01-20 00:00:00,2026-01-20 00:00:00
+C0049,Ava,Brown,ava.brown49@example.com,Denver,CO,consumer,2026-06-16 00:00:00,2026-06-16 00:00:00
+C0050,Priya,Hall,priya.hall50@example.com,Denver,CO,corporate,2026-04-15 00:00:00,2026-04-15 00:00:00
+C0051,Finn,Garcia,finn.garcia51@example.com,Austin,TX,corporate,2026-01-16 00:00:00,2026-01-16 00:00:00
+C0052,Olive,Evans,olive.evans52@example.com,Miami,FL,corporate,2026-03-09 00:00:00,2026-03-09 00:00:00
+C0053,Grace,Evans,grace.evans53@example.com,Denver,CO,consumer,2026-02-09 00:00:00,2026-02-09 00:00:00
+C0054,Ben,Lee,ben.lee54@example.com,Boston,MA,consumer,2026-05-29 00:00:00,2026-05-29 00:00:00
+C0055,Priya,Ito,priya.ito55@example.com,Seattle,WA,consumer,2026-01-13 00:00:00,2026-01-13 00:00:00
+C0056,Chloe,Novak,chloe.novak56@example.com,Seattle,WA,consumer,2026-05-11 00:00:00,2026-05-11 00:00:00
+C0057,Chloe,Khan,chloe.khan57@example.com,Denver,CO,corporate,2026-06-02 00:00:00,2026-06-02 00:00:00
+C0058,Hugo,Jones,hugo.jones58@example.com,Austin,TX,consumer,2026-01-31 00:00:00,2026-01-31 00:00:00
+C0059,Kira,Evans,kira.evans59@example.com,Denver,CO,small_business,2026-04-18 00:00:00,2026-04-18 00:00:00
+C0060,Isla,Garcia,isla.garcia60@example.com,Seattle,WA,small_business,2026-03-03 00:00:00,2026-03-03 00:00:00
+C0005,Noah,Diaz,noah.diaz5@example.com,San Diego,CA,small_business,2026-07-03 00:00:00,2026-07-03 00:00:00
+,Maya,Brown,maya.brown8@example.com,Boston,MA,small_business,2026-01-24 00:00:00,2026-01-24 00:00:00

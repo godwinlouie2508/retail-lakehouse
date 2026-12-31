@@ -1,0 +1,35 @@
+name: retail_lakehouse
+version: "1.0.0"
+require-dbt-version: [">=1.12.0", "<2.0.0"]
+profile: retail_lakehouse
+
+model-paths: [models]
+snapshot-paths: [snapshots]
+macro-paths: [macros]
+test-paths: [tests]
+
+flags:
+  # Compare un-rendered config, so dev/prod catalog names do not mark everything as modified.
+  state_modified_compare_more_unrendered_values: true
+  send_anonymous_usage_stats: false
+
+models:
+  retail_lakehouse:
+    staging:
+      +schema: silver
+      +materialized: view
+    silver:
+      +schema: silver
+      +materialized: incremental
+      +incremental_strategy: merge
+      +on_schema_change: append_new_columns
+      # A late file must never overwrite a newer version of the row.
+      +matched_condition: DBT_INTERNAL_SOURCE.updated_at >= DBT_INTERNAL_DEST.updated_at
+    gold:
+      +schema: gold
+      +materialized: table
+      +contract: {enforced: true}
+
+snapshots:
+  retail_lakehouse:
+    +schema: silver

@@ -1,0 +1,24 @@
+# Contains no secrets. Databricks injects DBT_HOST and DBT_ACCESS_TOKEN inside the job;
+# locally and in CI they come from environment variables.
+retail_lakehouse:
+  target: local
+  outputs:
+    local: &databricks
+      type: databricks
+      catalog: retail_dev
+      schema: "dbt_{{ env_var('DBT_USER', 'local') }}"
+      host: "{{ env_var('DBT_HOST') | replace('https://', '') | replace('/', '') }}"
+      http_path: "/sql/1.0/warehouses/{{ var('warehouse_id', env_var('DBT_WAREHOUSE_ID', '')) }}"
+      token: "{{ env_var('DBT_ACCESS_TOKEN') }}"
+      threads: 4
+      connect_retries: 3
+    ci:
+      <<: *databricks
+      schema: "ci_pr_{{ env_var('PR_NUMBER', '0') }}"
+    dev:
+      <<: *databricks
+      schema: default
+    prod:
+      <<: *databricks
+      catalog: retail_prod
+      schema: default

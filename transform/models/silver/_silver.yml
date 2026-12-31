@@ -1,0 +1,65 @@
+models:
+  - name: slv_customers
+    description: Latest valid version of each customer.
+    config:
+      meta: {contains_pii: true}
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: segment
+        data_tests:
+          - accepted_values:
+              arguments: {values: [consumer, small_business, corporate]}
+  - name: slv_products
+    description: Latest valid version of each product.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: slv_orders
+    description: Latest valid version of each order.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [completed, shipped, pending, cancelled, returned]}
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('slv_customers'), field: customer_id}
+              config: {severity: warn}
+  - name: slv_order_items
+    description: Latest valid version of each order line.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments: {combination_of_columns: [order_id, line_number]}
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('slv_orders'), field: order_id}
+              config: {severity: warn}
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('slv_products'), field: product_id}
+              config: {severity: warn}
+  - name: slv_quarantine
+    description: Every rejected row with the reason and the file it came from.
+
+unit_tests:
+  - name: customers_keep_latest_version
+    model: slv_customers
+    overrides:
+      macros: {is_incremental: false}
+    given:
+      - input: ref('stg_customers')
+        rows:
+          - {customer_id: C1, city: Austin, updated_at: "2026-01-01 00:00:00", dq_issue: null}
+          - {customer_id: C1, city: Denver, updated_at: "2026-02-01 00:00:00", dq_issue: null}
+          - {customer_id: C2, city: Miami, updated_at: "2026-01-01 00:00:00", dq_issue: invalid_updated_at}
+    expect:
+      rows:
+        - {customer_id: C1, city: Denver}

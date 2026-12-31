@@ -1,0 +1,34 @@
+name: Land sample data
+
+# Stands in for a source system delivering files. In prod the arrival starts the pipeline.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        options: [dev, prod]
+        default: dev
+      batch:
+        type: choice
+        options: [batch_01, batch_02]
+        default: batch_01
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ inputs.environment }}
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      TARGET: dbfs:/Volumes/retail_${{ inputs.environment }}/landing/files
+      BATCH: ${{ inputs.batch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: databricks/setup-cli@8b7b124dc4f5b9621e959ea61cf4d3dd4e421f67 # v1.9.0
+        with:
+          version: 1.34.0
+      - run: databricks fs cp --recursive --overwrite "data/$BATCH" "$TARGET"

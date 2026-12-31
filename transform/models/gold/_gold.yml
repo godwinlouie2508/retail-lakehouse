@@ -1,0 +1,81 @@
+models:
+  - name: dim_customers
+    description: Customer dimension, one row per customer version (SCD type 2). Excludes email.
+    columns:
+      - {name: customer_key, data_type: string, data_tests: [unique, not_null]}
+      - {name: customer_id, data_type: string, data_tests: [not_null]}
+      - {name: customer_name, data_type: string}
+      - {name: city, data_type: string}
+      - {name: state, data_type: string}
+      - {name: segment, data_type: string}
+      - {name: valid_from, data_type: timestamp}
+      - {name: valid_to, data_type: timestamp}
+      - {name: is_current, data_type: boolean}
+  - name: dim_products
+    description: Product dimension with current attributes (SCD type 1).
+    columns:
+      - {name: product_key, data_type: string, data_tests: [unique, not_null]}
+      - {name: product_id, data_type: string}
+      - {name: product_name, data_type: string}
+      - {name: category, data_type: string}
+      - {name: unit_cost, data_type: "decimal(12,2)"}
+      - {name: list_price, data_type: "decimal(12,2)"}
+  - name: dim_dates
+    description: Calendar dimension, 2025 to 2030.
+    columns:
+      - {name: date_day, data_type: date, data_tests: [unique, not_null]}
+      - {name: year_number, data_type: int}
+      - {name: quarter_number, data_type: int}
+      - {name: month_number, data_type: int}
+      - {name: month_start_date, data_type: date}
+  - name: fct_order_items
+    description: One row per order line, joined to the customer version valid at order time.
+    columns:
+      - {name: order_item_key, data_type: string, data_tests: [unique, not_null]}
+      - {name: order_id, data_type: string}
+      - {name: line_number, data_type: int}
+      - name: customer_key
+        data_type: string
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_customers'), field: customer_key}
+      - name: product_key
+        data_type: string
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_products'), field: product_key}
+      - name: order_date
+        data_type: date
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_dates'), field: date_day}
+      - {name: order_ts, data_type: timestamp}
+      - {name: order_status, data_type: string}
+      - {name: channel, data_type: string}
+      - name: is_revenue
+        description: True for completed and shipped orders. Filter on this for revenue.
+        data_type: boolean
+      - {name: quantity, data_type: int}
+      - {name: unit_price, data_type: "decimal(12,2)"}
+      - {name: discount_pct, data_type: "decimal(5,4)"}
+      - {name: gross_amount, data_type: "decimal(12,2)"}
+      - {name: net_amount, data_type: "decimal(12,2)"}
+      - {name: margin_amount, data_type: "decimal(12,2)"}
+  - name: mart_customer_value
+    description: Lifetime revenue per customer, with current attributes.
+    columns:
+      - {name: customer_id, data_type: string, data_tests: [unique, not_null]}
+      - {name: customer_name, data_type: string}
+      - {name: state, data_type: string}
+      - {name: segment, data_type: string}
+      - {name: orders_count, data_type: bigint}
+      - {name: lifetime_revenue, data_type: "decimal(14,2)"}
+      - {name: first_order_date, data_type: date}
+      - {name: last_order_date, data_type: date}
+  - name: mart_data_quality
+    description: Quarantined rows by entity, reason and load date.
+    columns:
+      - {name: entity, data_type: string}
+      - {name: dq_issue, data_type: string}
+      - {name: ingested_date, data_type: date}
+      - {name: rejected_rows, data_type: bigint}

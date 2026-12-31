@@ -1,0 +1,9 @@
+resources:
+  dashboards:
+    retail_overview:
+      display_name: Retail overview
+      file_path: ../dashboards/retail_overview.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      # Dataset queries use bare table names; these settings pick the environment.
+      dataset_catalog: ${var.catalog}
+      dataset_schema: gold

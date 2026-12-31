@@ -1,0 +1,19 @@
+[sqlfluff]
+dialect = databricks
+templater = jinja
+max_line_length = 100
+# RF02 false-positives on window/lateral columns; RF04 flags common names
+# such as email and row_count; ST06 would reorder business columns.
+exclude_rules = RF02, RF04, ST06
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+load_macros_from_path = transform/macros
+library_path = .sqlfluff_libs
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+[sqlfluff:rules:capitalisation.types]
+extended_capitalisation_policy = lower

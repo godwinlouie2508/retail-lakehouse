@@ -1,0 +1,21 @@
+product_id,product_name,category,unit_cost,list_price,updated_at
+P001,Headphones,Electronics,57.58,123.0,2026-01-01 00:00:00
+P002,Keyboard,Electronics,112.61,147.34,2026-01-01 00:00:00
+P003,Webcam,Electronics,76.43,138.09,2026-01-01 00:00:00
+P004,Smart Speaker,Electronics,16.5,29.43,2026-01-01 00:00:00
+P005,Charger,Electronics,63.18,89.67,2026-01-01 00:00:00
+P006,Desk Lamp,Home,45.14,61.48,2026-01-01 00:00:00
+P007,Blanket,Home,33.09,51.5,2026-01-01 00:00:00
+P008,Coffee Maker,Home,55.39,99.09,2026-01-01 00:00:00
+P009,Cookware Set,Home,39.79,86.96,2026-01-01 00:00:00
+P010,Storage Bin,Home,97.82,173.73,2026-01-01 00:00:00
+P011,Tent,Outdoors,81.8,147.17,2026-01-01 00:00:00
+P012,Backpack,Outdoors,112.15,156.25,2026-01-01 00:00:00
+P013,Water Bottle,Outdoors,105.98,163.0,2026-01-01 00:00:00
+P014,Camp Chair,Outdoors,107.32,211.22,2026-01-01 00:00:00
+P015,Headlamp,Outdoors,22.88,35.55,2026-01-01 00:00:00
+P016,Rain Jacket,Apparel,29.22,47.0,2026-01-01 00:00:00
+P017,Running Shoes,Apparel,84.06,173.8,2026-01-01 00:00:00
+P018,Wool Socks,Apparel,63.12,96.32,2026-01-01 00:00:00
+P019,Cap,Apparel,109.44,147.28,2026-01-01 00:00:00
+P020,Hoodie,Apparel,77.94,159.5,2026-01-01 00:00:00

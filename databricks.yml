@@ -1,0 +1,39 @@
+bundle:
+  name: retail_lakehouse
+
+# The workspace host comes from DATABRICKS_HOST, so it is not stored in the repo.
+include:
+  - resources/*.yml
+
+sync:
+  include:
+    # Git-ignored, but shipped so the job never needs to reach the dbt package hub.
+    - transform/dbt_packages/**
+  exclude:
+    - .github/**
+    - .sqlfluff_libs/**
+    - data/**
+    - docs/**
+    - scripts/**
+    - tests/**
+
+variables:
+  warehouse_id:
+    description: SQL warehouse ID. Set with BUNDLE_VAR_warehouse_id.
+  catalog:
+    description: Unity Catalog catalog for this environment. Must match transform/profiles.yml.
+
+targets:
+  dev:
+    # Development mode prefixes resource names and pauses triggers.
+    mode: development
+    default: true
+    variables:
+      catalog: retail_dev
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: retail_prod

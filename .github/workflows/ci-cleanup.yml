@@ -1,0 +1,31 @@
+name: CI cleanup
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+concurrency: # same group as CI, so a running build is cancelled before the drop
+  group: ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  drop-schema:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: dev
+    env:
+      DBT_HOST: ${{ vars.DATABRICKS_HOST }}
+      DBT_ACCESS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DBT_WAREHOUSE_ID: ${{ vars.DATABRICKS_WAREHOUSE_ID }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: dbt run-operation drop_ci_schema --target ci
+        working-directory: transform

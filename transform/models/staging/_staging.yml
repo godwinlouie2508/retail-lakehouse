@@ -1,0 +1,41 @@
+sources:
+  - name: bronze
+    description: Append-only raw data loaded by Auto Loader. Business columns are strings.
+    database: "{{ target.database }}"
+    schema: bronze
+    config:
+      loaded_at_field: _ingested_at
+      freshness:
+        warn_after: {count: 7, period: day}
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+
+models:
+  - name: stg_customers
+    description: Typed customers. dq_issue is set when a row must be quarantined.
+  - name: stg_products
+    description: Typed products. dq_issue is set when a row must be quarantined.
+  - name: stg_orders
+    description: Typed orders. dq_issue is set when a row must be quarantined.
+  - name: stg_order_items
+    description: Typed order lines. dq_issue is set when a row must be quarantined.
+
+unit_tests:
+  - name: order_items_flag_bad_values
+    model: stg_order_items
+    given:
+      - input: source('bronze', 'order_items')
+        rows:
+          - {order_id: O1, line_number: "1", quantity: "2", unit_price: "9.99", discount_pct: "0", updated_at: "2026-01-01"}
+          - {order_id: O2, line_number: "1", quantity: "-3", unit_price: "9.99", discount_pct: "0", updated_at: "2026-01-01"}
+          - {order_id: O3, line_number: "1", quantity: "1", unit_price: "free", discount_pct: "0", updated_at: "2026-01-01"}
+          - {order_id: " ", line_number: "1", quantity: "1", unit_price: "5", discount_pct: "0", updated_at: "2026-01-01"}
+    expect:
+      rows:
+        - {order_id: O1, dq_issue: null}
+        - {order_id: O2, dq_issue: invalid_quantity}
+        - {order_id: O3, dq_issue: invalid_unit_price}
+        - {order_id: null, dq_issue: missing_key}

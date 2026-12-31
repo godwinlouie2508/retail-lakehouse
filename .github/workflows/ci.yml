@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Lint, unit tests, dbt parse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: # placeholders: parsing does not connect to Databricks
+      DBT_HOST: placeholder
+      DBT_ACCESS_TOKEN: placeholder
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          requirements: requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - run: sqlfluff lint transform/models transform/tests
+      - run: dbt parse --target ci
+        working-directory: transform
+
+  integration:
+    name: Build changed models on Databricks
+    needs: static
+    # Forks and Dependabot do not receive secrets.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: dev
+    permissions:
+      contents: read
+      actions: read # download the production manifest
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      BUNDLE_VAR_warehouse_id: ${{ vars.DATABRICKS_WAREHOUSE_ID }}
+      DBT_HOST: ${{ vars.DATABRICKS_HOST }}
+      DBT_ACCESS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DBT_WAREHOUSE_ID: ${{ vars.DATABRICKS_WAREHOUSE_ID }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          databricks-cli: "true"
+      - name: Validate bundle
+        run: |
+          databricks bundle validate --strict -t dev
+          databricks bundle validate --strict -t prod
+      - name: Fetch production manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --workflow cd.yml --branch main --status success --limit 1 \
+            --json databaseId --jq '.[0].databaseId // empty' || true)
+          if [ -n "$run_id" ] && gh run download "$run_id" --name prod-manifest --dir state; then
+            echo "Comparing with production run $run_id"
+          else
+            echo "::notice::No production manifest found, building the whole project"
+          fi
+      - name: Build and test
+        working-directory: transform
+        run: |
+          args=()
+          if [ -f ../state/manifest.json ]; then
+            # Build only changed models and their children; read the rest from production.
+            args=(--select state:modified+ --defer --favor-state --state ../state)
+          fi
+          dbt build --target ci --full-refresh "${args[@]}"

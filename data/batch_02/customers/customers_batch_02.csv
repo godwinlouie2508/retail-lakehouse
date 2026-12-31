@@ -1,0 +1,20 @@
+customer_id,first_name,last_name,email,city,state,segment,created_at,updated_at
+C0061,Ella,Novak,ella.novak61@example.com,Chicago,IL,consumer,2026-10-01 00:00:00,2026-10-01 00:00:00
+C0062,Kira,Lee,kira.lee62@example.com,Dallas,TX,small_business,2026-10-02 00:00:00,2026-10-02 00:00:00
+C0063,Olive,Hall,olive.hall63@example.com,Austin,TX,small_business,2026-10-03 00:00:00,2026-10-03 00:00:00
+C0064,Grace,Lee,grace.lee64@example.com,Denver,CO,consumer,2026-10-04 00:00:00,2026-10-04 00:00:00
+C0065,Isla,Ito,isla.ito65@example.com,San Diego,CA,consumer,2026-10-05 00:00:00,2026-10-05 00:00:00
+C0066,Ava,Garcia,ava.garcia66@example.com,Austin,TX,small_business,2026-10-06 00:00:00,2026-10-06 00:00:00
+C0067,Finn,Adams,finn.adams67@example.com,Chicago,IL,consumer,2026-10-07 00:00:00,2026-10-07 00:00:00
+C0068,Isla,Adams,isla.adams68@example.com,San Diego,CA,consumer,2026-10-08 00:00:00,2026-10-08 00:00:00
+C0069,Chloe,Garcia,chloe.garcia69@example.com,Chicago,IL,small_business,2026-10-09 00:00:00,2026-10-09 00:00:00
+C0070,Dan,Adams,dan.adams70@example.com,Chicago,IL,corporate,2026-10-10 00:00:00,2026-10-10 00:00:00
+C0015,Isla,Lee,isla.lee15@example.com,Boston,MA,consumer,2026-02-23 00:00:00,2026-10-01 00:00:00
+C0025,Maya,Jones,maya.jones25@example.com,Austin,TX,small_business,2026-04-09 00:00:00,2026-10-01 00:00:00
+C0033,Chloe,Brown,chloe.brown33@example.com,Dallas,TX,consumer,2026-05-26 00:00:00,2026-10-01 00:00:00
+C0046,Grace,Diaz,grace.diaz46@example.com,Dallas,TX,consumer,2026-03-05 00:00:00,2026-10-01 00:00:00
+C0007,Ella,Diaz,ella.diaz7@example.com,Chicago,IL,consumer,2026-03-13 00:00:00,2026-10-01 00:00:00
+C0021,Ella,Diaz,ella.diaz21@example.com,Denver,CO,corporate,2026-03-09 00:00:00,2026-10-01 00:00:00
+C0032,Jack,Diaz,jack.diaz32@example.com,Boston,MA,consumer,2026-04-03 00:00:00,2026-10-01 00:00:00
+C0039,Ben,Diaz,ben.diaz39@example.com,Miami,FL,consumer,2026-01-19 00:00:00,2026-10-01 00:00:00
+C0001,Dan,Adams,dan.adams1@example.com,Stale City,IL,consumer,2026-06-13 00:00:00,2025-12-02 00:00:00

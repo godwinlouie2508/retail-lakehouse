@@ -1,0 +1,63 @@
+name: CD
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "data/**", "**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: # never interrupt a deployment
+  group: cd
+  cancel-in-progress: false
+
+env:
+  DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+  BUNDLE_VAR_warehouse_id: ${{ vars.DATABRICKS_WAREHOUSE_ID }}
+
+jobs:
+  dev:
+    name: Deploy and run in dev
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment: dev
+    env:
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          databricks-cli: "true"
+      - run: databricks bundle deploy -t dev
+      - run: databricks bundle run retail_pipeline -t dev
+
+  prod:
+    name: Deploy and run in prod
+    needs: dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment: prod # add required reviewers here for an approval step
+    env:
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          databricks-cli: "true"
+      - run: databricks bundle deploy -t prod
+      - run: databricks bundle run retail_pipeline -t prod
+      # Published only after a successful run, so CI never defers to tables that do not exist.
+      - name: Create manifest for CI comparison
+        working-directory: transform
+        env:
+          DBT_HOST: placeholder
+          DBT_ACCESS_TOKEN: placeholder
+        run: dbt parse --target prod
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prod-manifest
+          path: transform/target/manifest.json
+          retention-days: 90

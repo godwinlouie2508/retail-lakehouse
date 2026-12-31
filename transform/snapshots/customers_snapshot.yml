@@ -1,0 +1,9 @@
+snapshots:
+  - name: customers_snapshot
+    description: SCD type 2 history of customers.
+    relation: ref('slv_customers')
+    config:
+      unique_key: customer_id
+      strategy: timestamp
+      updated_at: updated_at
+      dbt_valid_to_current: "cast('9999-12-31' as timestamp)"
