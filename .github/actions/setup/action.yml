@@ -23,6 +23,6 @@ runs:
       working-directory: transform
       run: dbt deps
     - if: inputs.databricks-cli == 'true'
-      uses: databricks/setup-cli@8b7b124dc4f5b9621e959ea61cf4d3dd4e421f67 # v1.9.0
+      uses: databricks/setup-cli@29d6ef6fff8633171b332ddf59dcf0989cb3c42f # v1.33.0
       with:
         version: 1.34.0
